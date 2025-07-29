@@ -5,7 +5,7 @@ import { FaHeadset, FaEnvelopeOpenText, FaFacebookMessenger } from 'react-icons/
 const Support = () => {
   return (
     <motion.section
-      className="bg-gradient-to-br from-emerald-50 to-white py-20 px-6"
+      className="bg-gradient-to-br from-emerald-50 to-white py-20 pt-40 px-6"
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}

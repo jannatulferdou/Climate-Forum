@@ -30,7 +30,7 @@ const Navbar = () => {
         { path: "/membership", name: "Membership" },
         { path: "/aboutUs", name: "AboutUs" },
         
-        { path: "/dashboard", name: "Dashboard" },
+        
       ].map(({ path, name }) => (
         <li key={name} className="mx-2 relative group">
           <NavLink
@@ -127,27 +127,62 @@ const Navbar = () => {
                {user ? (
   <>
     
-    <button>
-      <Link className='btn bg-green-900 text-white px-6' to='/' onClick={handleLogout}>
-        LogOut
+    <>
+
+    
+<div className="dropdown dropdown-bottom dropdown-end">
+  <div
+    tabIndex={0}
+    className="w-10 cursor-pointer h-10 ml-40 rounded-full p-[2px] bg-gradient-to-r from-green-500 to-teal-600 hover:from-green-400 hover:to-green-700 transition duration-300"
+  >
+    <div className="rounded-full w-full h-full bg-[#0f172a] overflow-hidden">
+      <img
+        src={user?.photoURL || userImg}
+        alt="User Profile"
+        className="object-cover w-full h-full"
+        title={user?.displayName || 'User'}
+      />
+    </div>
+  </div>
+
+  <ul
+    tabIndex={0}
+    className="dropdown-content menu bg-[#0f172a] mt-3 z-[999] p-4 w-56  rounded-xl border border-cyan-800 animate-fade-in backdrop-blur-md text-white space-y-2"
+  >
+    <li>
+      <Link
+        to="/dashboard"
+        className="px-4 py-2 rounded-md hover:bg-cyan-700/20 transition-colors duration-300 font-medium"
+      >
+         Dashboard
       </Link>
-    </button>
+    </li>
+    
+    <li>
+      <button
+        onClick={handleLogout}
+        className="relative overflow-hidden px-8 py-3 rounded-full bg-green-600 text-white font-semibold shadow-lg hover:shadow-green-500 transition-all duration-300 hover:bg-green-700"
+      >
+         Log Out
+      </button>
+    </li>
+  </ul>
+
+  
+</div>
+
+    
+    
+  </>
   </>
 ) : (
   <button>
-    <Link className='btn bg-green-900 text-white px-10' to='/auth/login'>
-      Login
+    <Link className='relative overflow-hidden px-8 py-3 rounded-full bg-green-600 text-white font-semibold shadow-lg hover:shadow-green-500 transition-all duration-300 hover:bg-green-700' to='/auth/login'>
+     Join Now
     </Link>
   </button>
 )}
-            {/* <Link
-              to="/join"
-              className="relative overflow-hidden px-8 py-3 rounded-full bg-green-600 text-white font-semibold shadow-lg hover:shadow-green-500 transition-all duration-300 hover:bg-green-700 group transform-gpu hover:scale-[1.05]"
-            >
-              <span className="relative z-10">Join Us</span>
-              <span className="absolute inset-0 bg-green-700 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-full" />
-              <span className="absolute top-0 -inset-full h-full w-1/2 z-5 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-40 group-hover:animate-shine transition-all duration-1000" />
-            </Link> */}
+            
             
           </div>
         </div>

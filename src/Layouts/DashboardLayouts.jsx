@@ -3,6 +3,7 @@ import EcoVoiceLogo from '../Shared/EcoVoiceLogo/EcoVoiceLogo';
 import { NavLink, Outlet } from 'react-router';
 import { FaBullhorn, FaPlusCircle, FaRegFileAlt, FaUser, FaUsersCog } from 'react-icons/fa';
 import { UserCog } from 'lucide-react';
+import { MdReport } from "react-icons/md";
 
 const DashboardLayouts = () => {
     const links= <>
@@ -44,7 +45,7 @@ const DashboardLayouts = () => {
 </li>
     <li>
   <NavLink to='/dashboard/reportedComments' className="flex items-center gap-2">
-    
+    <MdReport></MdReport>
       Reported Comments
   </NavLink>
 </li>

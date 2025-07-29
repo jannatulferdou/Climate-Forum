@@ -24,9 +24,7 @@ const PaymentSuccess = () => {
             await user.getIdToken(true); // true forces refresh
           }
 
-          // Optional: Show toast or redirect
-          console.log("Membership upgraded!");
-          navigate("/my-profile"); // or wherever you want
+          
         }
       } catch (error) {
         console.error("Payment verification failed:", error);

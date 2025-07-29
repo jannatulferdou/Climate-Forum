@@ -25,6 +25,8 @@ import EditPost from '../Pages/AddPost/EditPosts';
 import ReportedComments from '../Pages/Dashboard/ReportedComments/ReportedComments';
 import AboutUs from '../Pages/AboutUs';
 import FAQ from '../Pages/Faq';
+import Support from '../Pages/Support';
+import PrivateRoute from '../Shared/JoinWebsite/Provider/PrivateRoute'
 
 
 
@@ -64,6 +66,10 @@ import FAQ from '../Pages/Faq';
         {
           path:'/faq',
           Component:FAQ
+        },
+        {
+          path:'/support',
+          Component:Support
         }
     ]
     },
@@ -86,7 +92,7 @@ import FAQ from '../Pages/Faq';
     },
     {
       path:'/dashboard',
-      element: <DashboardLayouts></DashboardLayouts>,
+      element: <PrivateRoute><DashboardLayouts></DashboardLayouts></PrivateRoute>,
       children:[
         {
           index: true,
