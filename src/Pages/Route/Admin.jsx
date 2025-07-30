@@ -1,36 +1,63 @@
-
 import { useContext } from "react";
-import { AuthContext } from "../Shared/JoinWebsite/Provider/AuthProvider";
 import { Navigate, useLocation } from "react-router-dom";
-
-import axiosInstance from "../Shared/Hooks/axios";
-
-import Loading from "../../Shared/Loading/Loading";
 import { useQuery } from "@tanstack/react-query";
+import { AuthContext } from "../../Shared/JoinWebsite/Provider/AuthProvider";
+import axiosInstance from "../../Shared/Hooks/axios";
+import Loading from "../../Shared/Loading/Loading";
+import ErrorPage from "../../Shared/ErrorPage/ErrorPage";
 
 const AdminRoute = ({ children }) => {
   const { user, loading } = useContext(AuthContext);
   const location = useLocation();
 
-  // Wait for auth to load
-  if (loading) return <Spinner />;
+ 
+  if (loading) return <Loading />;
 
-  const { data: isAdmin, isLoading: adminLoading } = useQuery({
-    queryKey: ["isAdmin", user?.email],
-    enabled: !!user?.email,
+  
+  if (!user) {
+    return <Navigate to="/auth/login" state={{ from: location }} replace />;
+  }
+
+  
+  const { 
+    data: currentUser, 
+    isLoading: isUserLoading, 
+    error 
+  } = useQuery({
+    queryKey: ["adminCheck", user.uid],
     queryFn: async () => {
-      const res = await axiosInstance.get(`/users/admin/${user.email}`);
-      return res.data?.isAdmin;
+      try {
+        // Using the same endpoint structure as your backend
+        const res = await axiosInstance.get(`/users/${user.uid}`, {
+          headers: {
+            Authorization: `Bearer ${await user.getIdToken()}`
+          }
+        });
+        return res.data;
+      } catch (err) {
+        throw new Error(err.response?.data?.message || "Failed to verify admin status");
+      }
     },
+    retry: 1,
+    staleTime: 5 * 60 * 1000 
   });
 
-  if (adminLoading) return <Loading />;
+  
+  if (isUserLoading) return <Loading />;
 
-  if (user && isAdmin) {
+  // Error handling
+  if (error) {
+    console.error("Admin verification error:", error);
+    return <ErrorPage></ErrorPage>
+  }
+
+  
+  if (currentUser?.role === "admin") {
     return children;
   }
 
-  return <Navigate to="/unauthorized" state={{ from: location }} replace />;
+  // User isn't admin - redirect to forbidden page
+  return <Navigate to="/forbidden" state={{ from: location }} replace />;
 };
 
 export default AdminRoute;

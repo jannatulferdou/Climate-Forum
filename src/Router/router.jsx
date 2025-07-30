@@ -28,6 +28,8 @@ import FAQ from '../Pages/Faq';
 import Support from '../Pages/Support';
 import PrivateRoute from '../Shared/JoinWebsite/Provider/PrivateRoute'
 import AllAnnouncement from '../Pages/Announcements/AllAnnouncemet';
+import AdminRoute from '../Pages/Route/Admin';
+import ForbiddenPage from '../Shared/Forbidden/ForbiddenPage';
 
 
 
@@ -46,7 +48,7 @@ import AllAnnouncement from '../Pages/Announcements/AllAnnouncemet';
         },
         {
           path:'/post/:id',
-          element: <PostDetails></PostDetails>
+          element: <PrivateRoute><PostDetails></PostDetails></PrivateRoute>
         },
         {
           path: '/membership',
@@ -58,7 +60,7 @@ import AllAnnouncement from '../Pages/Announcements/AllAnnouncemet';
         },
         {
           path:'/comments/:id',
-          Component: CommentsPage
+          element: <PrivateRoute><CommentsPage></CommentsPage></PrivateRoute>
         },
         {
           path:'/aboutUs',
@@ -117,27 +119,33 @@ import AllAnnouncement from '../Pages/Announcements/AllAnnouncemet';
           path:'myPosts',
           Component:MyPosts
         },
-        {
-          path:'adminProfile',
-          Component: AdminProfile
-        },
-        {
-          path:'manageUsers',
-          Component:ManageUsers
-        },
-        {
-          path:'addAnnoucements',
-          Component: AddAnnouncement
-        },
-        {
-          path:'reportedComments',
-          Component:ReportedComments
+        // Admin Routes
+      {
+        path: 'adminProfile',
+        element: <AdminRoute><AdminProfile /></AdminRoute>
+      },
+      {
+        path: 'manageUsers',
+        element: <AdminRoute><ManageUsers /></AdminRoute>
+      },
+      {
+        path: 'addAnnoucements',
+        element: <AdminRoute><AddAnnouncement /></AdminRoute>
+      },
+      {
+        path: 'reportedComments',
+        element: <AdminRoute><ReportedComments /></AdminRoute>
+      },
 
-        },
-        {
-          path:'allAnnouncements',
-          Component: AllAnnouncement
-        }
+      
+      {
+        path: 'allAnnouncements',
+        element: <AdminRoute><AllAnnouncement /></AdminRoute>
+      },
+      {
+      path: '/forbidden',
+      Component: ForbiddenPage,
+      }
         
       ]
     }
