@@ -143,7 +143,7 @@ import ForbiddenPage from '../Shared/Forbidden/ForbiddenPage';
         element: <AdminRoute><AllAnnouncement /></AdminRoute>
       },
       {
-      path: '/forbidden',
+      path: 'forbidden',
       Component: ForbiddenPage,
       }
         

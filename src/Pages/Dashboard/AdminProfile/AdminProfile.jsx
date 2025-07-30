@@ -66,55 +66,62 @@ const AdminProfile = () => {
   ];
 
   return (
-    <div className="p-6">
+    <div className="p-4 md:p-8 space-y-8 max-w-5xl mx-auto">
       {/* Admin Info */}
-      <div className="bg-white rounded-2xl shadow-md p-6 mb-6 flex items-center gap-6">
+      <div className="bg-white rounded-2xl shadow-md p-6 flex flex-col md:flex-row items-center gap-6">
         <img
           src={adminData.image || user?.photoURL}
           alt="Admin"
-          className="w-20 h-20 rounded-full object-cover border-2"
+          className="w-24 h-24 rounded-full object-cover border-4 border-green-500"
         />
-        <div>
-          <h2 className="text-2xl font-bold flex items-center gap-2">
+        <div className="text-center md:text-left">
+          <h2 className="text-2xl font-semibold flex items-center justify-center md:justify-start gap-2 text-gray-800">
             <UserCog className="w-6 h-6 text-green-600" />
             {adminData.name || user?.displayName || "Admin"}
           </h2>
-          <p className="text-gray-600">{adminData.email || user?.email}</p>
+          <p className="text-gray-600 mt-1">{adminData.email || user?.email}</p>
         </div>
       </div>
 
       {/* Pie Chart */}
-      <div className="bg-white rounded-2xl shadow-md p-6 mb-6">
-        <h3 className="text-xl font-semibold mb-4">Site Statistics</h3>
-        <PieChart width={400} height={300}>
-          <Pie
-            data={chartData}
-            dataKey="value"
-            nameKey="name"
-            cx="50%"
-            cy="50%"
-            outerRadius={100}
-            label
-          >
-            {chartData.map((_, index) => (
-              <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-            ))}
-          </Pie>
-          <Tooltip />
-          <Legend />
-        </PieChart>
+      <div className="bg-white rounded-2xl shadow-md p-6">
+        <h3 className="text-xl font-semibold mb-6 text-gray-800 text-center md:text-left">
+          Site Statistics
+        </h3>
+        <div className="flex justify-center">
+          <PieChart width={360} height={300}>
+            <Pie
+              data={chartData}
+              dataKey="value"
+              nameKey="name"
+              cx="50%"
+              cy="50%"
+              outerRadius={100}
+              label
+            >
+              {chartData.map((_, index) => (
+                <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+              ))}
+            </Pie>
+            <Tooltip />
+            <Legend />
+          </PieChart>
+        </div>
       </div>
 
-      {/* Add Tag Form */}
+      {/* Add Tag Section */}
       <div className="bg-white rounded-2xl shadow-md p-6">
-        <h3 className="text-xl font-semibold mb-4">Add New Tag</h3>
-        <form onSubmit={handleAddTag} className="flex flex-col sm:flex-row gap-4 items-start">
+        <h3 className="text-xl font-semibold mb-4 text-gray-800">Add New Tag</h3>
+        <form
+          onSubmit={handleAddTag}
+          className="flex flex-col sm:flex-row gap-4 items-start sm:items-center"
+        >
           <input
             type="text"
             value={newTag}
             onChange={(e) => setNewTag(e.target.value)}
             placeholder="Enter new tag"
-            className="px-4 py-2 rounded-md border w-full sm:w-auto"
+            className="px-4 py-2 rounded-md border border-gray-300 w-full sm:w-auto focus:outline-none focus:ring-2 focus:ring-green-400"
           />
           <button
             type="submit"
@@ -126,11 +133,11 @@ const AdminProfile = () => {
 
         {/* Show Existing Tags */}
         {tags.length > 0 && (
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-6 flex flex-wrap gap-2">
             {tags.map((tag, index) => (
               <span
                 key={index}
-                className="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm"
+                className="bg-green-100 text-green-800 px-4 py-1 rounded-full text-sm font-medium shadow-sm hover:bg-green-200 transition"
               >
                 #{tag.name}
               </span>

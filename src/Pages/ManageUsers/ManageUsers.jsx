@@ -1,16 +1,19 @@
 import React, { useEffect, useState } from "react";
 import useAxiosSecure from "../../Shared/Hooks/useAxiosSecure";
 
-
 const ManageUsers = () => {
   const [users, setUsers] = useState([]);
   const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
   const axiosSecure = useAxiosSecure();
+  const limit = 10;
 
   const fetchUsers = async () => {
     try {
-      const res = await axiosSecure.get(`/admin/users?search=${search}`);
-      setUsers(res.data);
+      const res = await axiosSecure.get(`/admin/users?search=${search}&page=${page}&limit=${limit}`);
+      setUsers(res.data.users);
+      setTotalPages(res.data.totalPages);
     } catch (error) {
       console.error("Error fetching users:", error);
     }
@@ -18,7 +21,7 @@ const ManageUsers = () => {
 
   useEffect(() => {
     fetchUsers();
-  }, [search]);
+  }, [search, page]);
 
   const makeAdmin = async (uid) => {
     try {
@@ -26,6 +29,12 @@ const ManageUsers = () => {
       fetchUsers(); // Refresh user list
     } catch (error) {
       console.error("Failed to make admin:", error);
+    }
+  };
+
+  const handlePageChange = (newPage) => {
+    if (newPage >= 1 && newPage <= totalPages) {
+      setPage(newPage);
     }
   };
 
@@ -38,7 +47,10 @@ const ManageUsers = () => {
         placeholder="Search by name..."
         className="input input-bordered w-full max-w-xs mb-4"
         value={search}
-        onChange={(e) => setSearch(e.target.value)}
+        onChange={(e) => {
+          setSearch(e.target.value);
+          setPage(1); // reset page on new search
+        }}
       />
 
       <div className="overflow-x-auto">
@@ -73,6 +85,27 @@ const ManageUsers = () => {
             ))}
           </tbody>
         </table>
+      </div>
+
+      {/* Pagination Controls */}
+      <div className="mt-4 flex justify-center items-center gap-2">
+        <button
+          onClick={() => handlePageChange(page - 1)}
+          disabled={page === 1}
+          className="btn btn-sm"
+        >
+          Prev
+        </button>
+        <span className="px-2">
+          Page {page} of {totalPages}
+        </span>
+        <button
+          onClick={() => handlePageChange(page + 1)}
+          disabled={page === totalPages}
+          className="btn btn-sm"
+        >
+          Next
+        </button>
       </div>
     </div>
   );

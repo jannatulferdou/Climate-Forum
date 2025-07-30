@@ -57,7 +57,7 @@ const AdminRoute = ({ children }) => {
   }
 
   // User isn't admin - redirect to forbidden page
-  return <Navigate to="/forbidden" state={{ from: location }} replace />;
+  return <Navigate to="/dashboard/forbidden" state={{ from: location }} replace />;
 };
 
 export default AdminRoute;
