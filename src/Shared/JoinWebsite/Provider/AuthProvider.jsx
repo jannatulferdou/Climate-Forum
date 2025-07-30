@@ -32,7 +32,7 @@ const AuthProvider = ({ children }) => {
     await updateProfile(user, { displayName: name, photoURL });
     
     // Send to MongoDB
-    const response = await fetch('http://localhost:5000/register', {
+    const response = await fetch('https://climate-3swo.onrender.com/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -63,7 +63,7 @@ const AuthProvider = ({ children }) => {
       const idToken = await userCredential.user.getIdToken();
       
       // Send to backend to update MongoDB
-      const response = await fetch('http://localhost:5000/login', {
+      const response = await fetch('https://climate-3swo.onrender.com/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ idToken })
@@ -88,7 +88,7 @@ const googleSignIn = async () => {
     const user = result.user;
     
     // Send user data to backend
-    const response = await fetch('http://localhost:5000/login', {
+    const response = await fetch('https://climate-3swo.onrender.com/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ 

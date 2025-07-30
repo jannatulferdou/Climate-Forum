@@ -14,7 +14,7 @@ const Navbar = () => {
  useEffect(() => {
   const fetchCount = async () => {
     try {
-      const res = await axiosInstance.get("http://localhost:5000/announcements/count");
+      const res = await axiosInstance.get("https://climate-3swo.onrender.com/announcements/count");
       setCount(res.data.count || 0);
     } catch (err) {
       console.error("Failed to fetch announcement count:", err);
@@ -115,7 +115,13 @@ const Navbar = () => {
 
           {/* Navbar End: Join Us Button */}
           <div className="navbar-end hidden lg:flex">
-              <div className="relative">
+        
+
+               {user ? (
+  <>
+    
+    <>
+      <div className="relative">
       <Bell className="w-6 h-6 text-gray-700" />
       {count > 0 && (
         <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs px-1.5 py-0.5 rounded-full">
@@ -123,12 +129,6 @@ const Navbar = () => {
         </span>
       )}
     </div>
-
-               {user ? (
-  <>
-    
-    <>
-
     
 <div className="dropdown dropdown-bottom dropdown-end">
   <div
@@ -137,7 +137,7 @@ const Navbar = () => {
   >
     <div className="rounded-full w-full h-full bg-[#0f172a] overflow-hidden">
       <img
-        src={user?.photoURL || userImg}
+        src={user?.photoURL }
         alt="User Profile"
         className="object-cover w-full h-full"
         title={user?.displayName || 'User'}

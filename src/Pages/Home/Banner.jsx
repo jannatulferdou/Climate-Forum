@@ -10,7 +10,7 @@ const Banner = () => {
   const handleSearch = async () => {
     if (!query.trim()) return;
     try {
-      const res = await axios.get(`http://localhost:5000/search?q=${query}`);
+      const res = await axios.get(`https://climate-3swo.onrender.com/search?q=${query}`);
       setResults(res.data);
     } catch (error) {
       console.error("Search failed", error);

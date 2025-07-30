@@ -11,17 +11,17 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router";
 
 const fetchPaginatedPosts = async (page) => {
-  const res = await axios.get(`http://localhost:5000/posts?page=${page}`);
+  const res = await axios.get(`https://climate-3swo.onrender.com/posts?page=${page}`);
   return res.data;
 };
 
 const fetchPopularPosts = async (page) => {
-  const res = await axios.get(`http://localhost:5000/popular-posts?page=${page}`);
+  const res = await axios.get(`https://climate-3swo.onrender.com/popular-posts?page=${page}`);
   return res.data;
 };
 
 const fetchCommentCount = async (postId) => {
-  const res = await axios.get(`http://localhost:5000/comment-count/${postId}`);
+  const res = await axios.get(`https://climate-3swo.onrender.com/comment-count/${postId}`);
   return res.data.commentCount;
 };
 

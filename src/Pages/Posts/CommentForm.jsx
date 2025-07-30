@@ -18,7 +18,7 @@ const CommentForm = ({ postId }) => {
     };
 
     try {
-      await axios.post("http://localhost:5000/comments", commentData);
+      await axios.post("https://climate-3swo.onrender.com/comments", commentData);
       alert("Comment submitted!");
       setCommentText("");
     } catch (error) {

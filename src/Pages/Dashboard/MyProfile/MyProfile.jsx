@@ -34,13 +34,13 @@ const MyProfile = () => {
       try {
         const token = await user.getIdToken();
         const userRes = await axiosInstance.get(
-          `http://localhost:5000/users/${user.uid}`,
+          `https://climate-3swo.onrender.com/users/${user.uid}`,
           { headers: { Authorization: `Bearer ${token}` } }
         );
         setDbUser(userRes.data);
 
         const postsRes = await axiosInstance.get(
-          `http://localhost:5000/posts/user/${user.uid}?limit=3`
+          `https://climate-3swo.onrender.com/posts/user/${user.uid}?limit=3`
         );
         setPosts(postsRes.data);
       } catch (err) {

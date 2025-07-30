@@ -17,7 +17,7 @@ const Membership = () => {
     queryFn: async () => {
       if (!user) return false;
       const idToken = await user.getIdToken();
-      const response = await fetch(`http://localhost:5000/users/${user.uid}`, {
+      const response = await fetch(`https://climate-3swo.onrender.com/users/${user.uid}`, {
         headers: {
           'Authorization': `Bearer ${idToken}`
         }
@@ -35,7 +35,7 @@ const Membership = () => {
   const { mutate: handlePayment, isLoading: isProcessingPayment } = useMutation({
     mutationFn: async () => {
       const idToken = await user.getIdToken();
-      const response = await fetch('http://localhost:5000/create-checkout-session', {
+      const response = await fetch('https://climate-3swo.onrender.com/create-checkout-session', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

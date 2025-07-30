@@ -27,6 +27,7 @@ import AboutUs from '../Pages/AboutUs';
 import FAQ from '../Pages/Faq';
 import Support from '../Pages/Support';
 import PrivateRoute from '../Shared/JoinWebsite/Provider/PrivateRoute'
+import AllAnnouncement from '../Pages/Announcements/AllAnnouncemet';
 
 
 
@@ -132,6 +133,10 @@ import PrivateRoute from '../Shared/JoinWebsite/Provider/PrivateRoute'
           path:'reportedComments',
           Component:ReportedComments
 
+        },
+        {
+          path:'allAnnouncements',
+          Component: AllAnnouncement
         }
         
       ]

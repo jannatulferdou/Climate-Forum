@@ -11,7 +11,7 @@ const PaymentSuccess = () => {
   useEffect(() => {
     const verifyPayment = async () => {
       try {
-        const res = await fetch('http://localhost:5000/verify-session', {
+        const res = await fetch('https://climate-3swo.onrender.com/verify-session', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json',Authorization : `Bearer ${user.accessToken}` },
           body: JSON.stringify({ sessionId }),

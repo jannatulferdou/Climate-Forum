@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import { Dialog } from "@headlessui/react";
-import axiosInstance from "../../Shared/Hooks/axios";
 import { motion } from "framer-motion";
+import useAxiosSecure from "../../Shared/Hooks/useAxiosSecure";
 
 const feedbackOptions = ["Spam or irrelevant", "Harassment or hate", "Misinformation"];
 
@@ -13,10 +13,11 @@ const CommentsPage = () => {
   const [selectedFeedback, setSelectedFeedback] = useState({});
   const [reported, setReported] = useState({});
   const [modal, setModal] = useState({ isOpen: false, text: "" });
+  const axiosSecure = useAxiosSecure();
 
   useEffect(() => {
     if (postId) {
-      axiosInstance
+      axiosSecure
         .get(`/comments/${postId}`)
         .then((res) => {
           setComments(res.data.comments || []);
@@ -26,14 +27,14 @@ const CommentsPage = () => {
         })
         .catch((err) => console.error("Failed to fetch comments:", err));
     }
-  }, [postId]);
+  }, [postId, axiosSecure]);
 
   const handleFeedbackChange = (commentId, feedback) => {
     setSelectedFeedback((prev) => ({ ...prev, [commentId]: feedback }));
   };
 
   const handleReport = (commentId) => {
-    axiosInstance
+    axiosSecure
       .patch(`/comments/report/${commentId}`, {
         feedback: selectedFeedback[commentId],
       })

@@ -5,7 +5,7 @@ const Announcements = () => {
   const [announcements, setAnnouncements] = useState([]);
 
   useEffect(() => {
-    axios.get("http://localhost:5000/announcements").then((res) => {
+    axios.get("https://climate-3swo.onrender.com/announcements").then((res) => {
       setAnnouncements(res.data);
     });
   }, []);
