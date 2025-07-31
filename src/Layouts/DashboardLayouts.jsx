@@ -6,10 +6,10 @@ import { UserCog } from 'lucide-react';
 import { MdReport } from 'react-icons/md';
 import { HiOutlineMailOpen } from 'react-icons/hi';
 import useUserRole from '../Shared/Hooks/useUserRole';
-
+import Loading from '../Shared/Loading/Loading';
 
 const DashboardLayouts = () => {
-  const { role, roleLoading, isAdmin } = useUserRole();
+  const { role, roleLoading } = useUserRole();
   
   const navLinkStyle = ({ isActive }) =>
     `flex items-center gap-3 px-4 py-2 rounded-lg transition-all duration-200 ${
@@ -17,6 +17,14 @@ const DashboardLayouts = () => {
         ? 'bg-green-100 text-green-700 font-semibold'
         : 'hover:bg-base-300 hover:text-green-600'
     }`;
+
+  if (roleLoading) {
+    return (
+      <div className="min-h-screen bg-base-100 flex items-center justify-center">
+        <Loading />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-base-100">
@@ -78,7 +86,7 @@ const DashboardLayouts = () => {
             </li>
 
             {/* Admin Panel (only for admins) */}
-            {!roleLoading && isAdmin && (
+            {role === 'admin' && (
               <>
                 <h2 className="mt-4 mb-1 text-sm font-semibold uppercase text-gray-500 pl-2">Admin Panel</h2>
                 <li>

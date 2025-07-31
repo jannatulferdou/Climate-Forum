@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router';
 import { AuthContext } from '../JoinWebsite/Provider/AuthProvider';
 
 const axiosSecure = axios.create({
-    baseURL: `http://localhost:5000`,
+    baseURL: `https://climate-3swo.onrender.com/`,
 });
 
 const useAxiosSecure = () => {

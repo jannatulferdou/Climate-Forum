@@ -1,40 +1,42 @@
-import { useQuery } from '@tanstack/react-query';
 import { useContext } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { AuthContext } from '../JoinWebsite/Provider/AuthProvider';
-import useAxiosSecure from './useAxiosSecure';
-
+import useAxiosSecure from './useAxiosSecure'; // Import the secure instance
 
 const useUserRole = () => {
-    const { user, loading: authLoading } = useContext(AuthContext);
-    const axiosSecure = useAxiosSecure();
+  const { user, loading: authLoading } = useContext(AuthContext);
+  const axiosSecure = useAxiosSecure(); // Get the secure instance
 
-    const { 
-        data: role = 'user', 
-        isLoading: roleLoading, 
-        refetch 
-    } = useQuery({
-        queryKey: ['userRole', user?.email],
-        enabled: !authLoading && !!user?.email,
-        queryFn: async () => {
-            try {
-                const res = await axiosSecure.get(`/users/${user.email}/role`);
-                return res.data.role || 'user';
-            } catch (error) {
-                console.error("Error fetching user role:", error);
-                return 'user'; 
-            }
-        },
-       
-        staleTime: 5 * 60 * 1000,
-    });
+  const { 
+    data: userData, 
+    isLoading: roleLoading, 
+    error: roleError,
+    refetch 
+  } = useQuery({
+    queryKey: ['userRole', user?.uid],
+    enabled: !!user?.uid,
+    queryFn: async () => {
+      try {
+        const res = await axiosSecure.get(`/users/${user.uid}`);
+        return res.data;
+      } catch (error) {
+        console.error("Error fetching user role:", error);
+        throw error;
+      }
+    },
+    staleTime: 5 * 60 * 1000,
+    retry: 2
+  });
 
-    return { 
-        role, 
-        roleLoading: authLoading || roleLoading, 
-        refetch,
-        isAdmin: role === 'admin',
-        isMember: role === 'member' || role === 'admin' 
-    };
+  return { 
+    role: userData?.role || 'user',
+    roleLoading: authLoading || roleLoading,
+    roleError,
+    refetch,
+    isAdmin: userData?.role === 'admin',
+    isMember: userData?.isMember || userData?.role === 'admin',
+    userData
+  };
 };
 
 export default useUserRole;
