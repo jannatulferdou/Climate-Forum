@@ -1,5 +1,15 @@
 {
   "projects": {
     "default": "climate-forum-5c5e4"
-  }
+  },
+  "targets": {
+    "climate-forum-5c5e4": {
+      "hosting": {
+        "default": [
+          "https://climate-forum-5c5e4.web.app/"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }
